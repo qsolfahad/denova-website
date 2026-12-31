@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// The browser may only READ, and only what is listed here.
+// Every write goes through the Next.js API, which checks the user's token,
+// validates the data and uses the Admin SDK (the Admin SDK bypasses these rules).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
+    match /products/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+    }
+    match /reviews/{id} {
+      allow read: if isAdmin();
+    }
+    match /homepage_content/{id} {
+      allow read: if true;
+    }
+    match /settings/{id} {
+      allow read: if true;
+    }
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+    match /orders/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    // messages, order_requests, rate_limits and anything added later: no browser access.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

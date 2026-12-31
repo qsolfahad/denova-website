@@ -1,0 +1,49 @@
+{
+  "name": "denova",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "emulators": "npx firebase-tools emulators:start --project demo-denova --import=./.emulator-data --export-on-exit",
+    "deploy:rules": "npx firebase-tools deploy --only firestore,storage",
+    "seed": "tsx scripts/seed.ts",
+    "admin:grant": "tsx scripts/set-admin.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^6.0.1",
+    "@fontsource/caudex": "^6.0.2",
+    "@gsap/react": "^2.1.2",
+    "clsx": "^2.1.1",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "framer-motion": "^15.1.0",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.98.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
